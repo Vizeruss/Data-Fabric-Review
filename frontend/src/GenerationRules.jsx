@@ -23,6 +23,8 @@ export default function GenerationRules({ text, language, rules, onRulesChange }
   const [fieldName, setFieldName] = useState("");
   const [minimum, setMinimum] = useState("");
   const [maximum, setMaximum] = useState("");
+  const [validationError, setValidationError] = useState("");
+  const [editingKey, setEditingKey] = useState("");
 
   useEffect(() => {
     if (!tableNames.includes(tableName)) setTableName(tableNames[0] || "");
@@ -44,18 +46,34 @@ export default function GenerationRules({ text, language, rules, onRulesChange }
   function addRule(event) {
     event.preventDefault();
     if (!tableName || !fieldName) return;
-    if (minimum !== "" && maximum !== "" && Number(minimum) > Number(maximum)) return;
-    onRulesChange({
+    if (minimum !== "" && maximum !== "" && Number(minimum) > Number(maximum)) {
+      setValidationError(ru ? "Минимум не может быть больше максимума." : "Minimum cannot be greater than maximum.");
+      return;
+    }
+    setValidationError("");
+    const nextRules = {
       ...rules,
       [`${tableName}.${fieldName}`]: {
         table: tableName,
         field: fieldName,
         min: minimum === "" ? null : Number(minimum),
         max: maximum === "" ? null : Number(maximum),
+        enabled: editingKey ? rules[editingKey]?.enabled !== false : true,
       },
-    });
+    };
+    if (editingKey && editingKey !== `${tableName}.${fieldName}`) delete nextRules[editingKey];
+    onRulesChange(nextRules);
+    setEditingKey("");
     setMinimum("");
     setMaximum("");
+  }
+
+  function editRule(key, rule) {
+    setEditingKey(key);
+    setTableName(rule.table);
+    setFieldName(rule.field);
+    setMinimum(rule.min ?? "");
+    setMaximum(rule.max ?? "");
   }
 
   return (
@@ -81,14 +99,20 @@ export default function GenerationRules({ text, language, rules, onRulesChange }
         </label>
         <label>{ru ? "Минимум" : "Minimum"}<input type="number" value={minimum} onChange={event => setMinimum(event.target.value)} /></label>
         <label>{ru ? "Максимум" : "Maximum"}<input type="number" value={maximum} onChange={event => setMaximum(event.target.value)} /></label>
-        <button type="submit" disabled={!tableName || !fieldName}>{ru ? "Сохранить правило" : "Save rule"}</button>
+        <button type="submit" disabled={!tableName || !fieldName}>{editingKey ? (ru ? "Обновить правило" : "Update rule") : (ru ? "Сохранить правило" : "Save rule")}</button>
       </form>
+      {validationError && <p className="generation-rules-error" role="alert">{validationError}</p>}
       <div className="generation-rules-list">
         {!Object.keys(rules).length && <p>{ru ? "Правила ещё не настроены." : "No rules configured."}</p>}
         {Object.entries(rules).map(([key, rule]) => (
           <div className="generation-rule" key={key}>
             <strong>{rule.table}.{rule.field}</strong>
             <span>{ru ? "min" : "min"}: {rule.min ?? "—"} · {ru ? "max" : "max"}: {rule.max ?? "—"}</span>
+            <label className="generation-rule-toggle">
+              <input type="checkbox" checked={rule.enabled !== false} onChange={event => onRulesChange({...rules, [key]: {...rule, enabled: event.target.checked}})} />
+              {ru ? "Включено" : "Enabled"}
+            </label>
+            <button type="button" onClick={() => editRule(key, rule)}>{ru ? "Изменить" : "Edit"}</button>
             <button type="button" onClick={() => onRulesChange(Object.fromEntries(Object.entries(rules).filter(([ruleKey]) => ruleKey !== key)))}>{ru ? "Удалить" : "Delete"}</button>
           </div>
         ))}

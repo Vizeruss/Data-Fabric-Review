@@ -1770,6 +1770,53 @@ h2 {
   padding: 8px 10px;
 }
 
+.generation-rule-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #52657d;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.generation-rules-error,
+.workspace-yaml-status {
+  margin: 8px 0 0;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.generation-rules-error,
+.workspace-yaml-status.is-error {
+  background: #fff1f1;
+  color: #9d2626;
+}
+
+.workspace-yaml-status.is-valid {
+  background: #edf8f3;
+  color: #257052;
+}
+
+.visual-editor-table-description {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 14px;
+  color: #52657d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.visual-editor-table-description input {
+  width: min(520px, 100%);
+  height: 38px;
+  border: 1px solid #cad7e5;
+  border-radius: 7px;
+  background: #fff;
+  padding: 0 9px;
+  font: inherit;
+}
+
 .onboarding-backdrop,
 .yaml-help-backdrop {
   position: fixed;
@@ -2170,6 +2217,27 @@ h2 {
   background: #edf4fb;
   color: #0876d9;
   cursor: pointer;
+}
+
+.constructor-table-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 6px 8px 8px;
+}
+
+.constructor-table-actions button {
+  height: 30px;
+  border: 1px solid #cbd8e5;
+  border-radius: 6px;
+  background: #fff;
+  color: #315778;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.constructor-table-actions button.danger {
+  color: #9d2626;
 }
 
 .constructor-grid-head {
