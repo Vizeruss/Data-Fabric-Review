@@ -1,9 +1,19 @@
 :root {
-  --purple: #0876d9;
-  --purple-dark: #0668c2;
-  --button-purple: #0876d9;
-  --text: #2f3142;
-  --muted: #9aa3b2;
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-500: #287bc1;
+  --blue-600: #176baa;
+  --blue-700: #12588f;
+  --purple: #287bc1;
+  --purple-dark: #176baa;
+  --button-purple: #287bc1;
+  --text: #263549;
+  --muted: #68778a;
+  --border: #dce5ee;
+  --surface: #ffffff;
+  --surface-subtle: #f7f9fc;
+  --shadow-sm: 0 2px 8px rgba(38, 53, 73, .08);
+  --shadow-md: 0 12px 32px rgba(38, 53, 73, .14);
 }
 
 * {
@@ -11,56 +21,30 @@
 }
 
 button {
-  transition: background-color 180ms ease, color 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-button:not(:disabled) {
-  filter: brightness(0.86);
+body button:not(:disabled):hover {
+  transition-duration: 160ms;
 }
 
-body button:not(:disabled):hover,
-body button:not(:disabled):focus-visible {
-  background-color: #17243d;
-  color: #fff;
+body button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+body button:disabled {
+  cursor: not-allowed;
+  opacity: .58;
   filter: none;
-  box-shadow: none;
 }
 
-body button.send-button:not(:disabled):hover,
-body button.send-button:not(:disabled):focus-visible,
-body button.analyze-schema-button:not(:disabled):hover,
-body button.analyze-schema-button:not(:disabled):focus-visible,
-body button.language-switch-button.is-active:not(:disabled):hover,
-body button.language-switch-button.is-active:not(:disabled):focus-visible,
-body button.result-tab:not(:disabled):hover,
-body button.result-tab:not(:disabled):focus-visible {
-  background-color: #17243d;
-  color: #fff;
-  filter: none;
-  box-shadow: none;
-}
-
-body button.nav-button:not(:disabled):hover,
-body button.nav-button:not(:disabled):focus-visible,
-body button.back-home-button:not(:disabled):hover,
-body button.back-home-button:not(:disabled):focus-visible {
-  background-color: #17243d;
-  color: #fff;
-  filter: none;
-  box-shadow: none;
-}
-
-body button.attach-button:not(:disabled):hover,
-body button.attach-button:not(:disabled):focus-visible {
-  background-color: #17243d;
-  color: #fff;
-  filter: none;
-  box-shadow: none;
-}
-
-body button.attach-button:not(:disabled):hover svg,
-body button.attach-button:not(:disabled):focus-visible svg {
-  stroke: currentColor;
+body button:focus-visible,
+body input:focus-visible,
+body textarea:focus-visible,
+body select:focus-visible,
+body [contenteditable="true"]:focus-visible {
+  outline: 3px solid rgba(40, 123, 193, .22);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,7 +65,9 @@ body {
   overflow: hidden;
   background: #fdfdfd;
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 #root,
@@ -1922,6 +1908,215 @@ body {
 
   .workspace-utility-actions button {
     flex: 1;
+  }
+}
+
+/* Refined visual system — keeps the existing layout and component structure. */
+.app {
+  background: #f7f9fc;
+}
+
+.sidebar {
+  background: #0b63a3;
+  box-shadow: 3px 0 18px rgba(20, 52, 87, .10);
+}
+
+.sidebar-item {
+  border-radius: 8px;
+  font-size: 14px;
+  letter-spacing: .01em;
+}
+
+.sidebar-item-active {
+  background: #287bc1;
+  border-color: rgba(255,255,255,.14);
+  box-shadow: 0 5px 14px rgba(8, 54, 98, .18);
+}
+
+.main {
+  background:
+    linear-gradient(rgba(248,250,253,.82), rgba(248,250,253,.82)),
+    url("/generator-background.png") center / cover no-repeat;
+}
+
+.generator-workspace {
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(220,229,238,.72);
+  border-radius: 12px;
+  box-shadow: 0 10px 34px rgba(38,53,73,.07);
+}
+
+.workspace h1,
+.sidebar-page-heading h1 {
+  letter-spacing: -.02em;
+}
+
+.reference-top,
+.reference-data-grid,
+.reference-constructor,
+.legacy-generator > .constructor-card,
+.generation-rules,
+.yaml-editor-card,
+.dataset-card,
+.constructor-card,
+.sidebar-page-table,
+.templates-card {
+  border-radius: 10px;
+}
+
+.reference-top,
+.reference-data-grid,
+.reference-constructor,
+.generation-rules,
+.templates-card,
+.constructor-layout,
+.dataset-card,
+.sidebar-page-table {
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.workspace-utility-actions button,
+.sidebar-page-heading button,
+.constructor-card-heading button,
+.generation-rules-form button,
+.generation-rule button,
+.onboarding-modal button,
+.yaml-help-modal button,
+.table-page-actions button {
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+.workspace-utility-actions button,
+.sidebar-page-heading button,
+.constructor-card-heading button,
+.generation-rules-form button[type="submit"],
+.onboarding-modal button.primary,
+.yaml-help-modal footer button {
+  border-color: var(--blue-500);
+  background: var(--blue-500);
+  color: #fff;
+}
+
+.workspace-utility-actions button:hover,
+.sidebar-page-heading button:hover,
+.constructor-card-heading button:hover,
+.generation-rules-form button[type="submit"]:hover,
+.onboarding-modal button.primary:hover,
+.yaml-help-modal footer button:hover {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+}
+
+.prompt-input,
+.yaml-editor,
+.postgres-result-input,
+.visual-editor-table-name input,
+.visual-editor-field input,
+.visual-editor-field select,
+.generation-rules-form input,
+.generation-rules-form select {
+  border-color: #cbd8e5;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgba(38,53,73,.03);
+}
+
+.prompt-input:hover,
+.yaml-editor:hover,
+.postgres-result-input:hover,
+.visual-editor-table-name input:hover,
+.visual-editor-field input:hover,
+.visual-editor-field select:hover,
+.generation-rules-form input:hover,
+.generation-rules-form select:hover {
+  border-color: #aebfd1;
+}
+
+.reference-data-grid-row,
+.templates-row,
+.constructor-grid-editable,
+.visual-editor-field,
+.generation-rule {
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.reference-data-grid-row:hover,
+.templates-row:hover,
+.constructor-grid-editable:hover,
+.visual-editor-field:hover,
+.generation-rule:hover {
+  background: #f3f8fd;
+}
+
+.result-table tbody tr:hover,
+.reference-table-grid:not(.reference-table-head):hover,
+.templates-row:hover,
+.reference-data-grid-row:hover {
+  background: #eef6fc;
+}
+
+.result-table th,
+.reference-table-head,
+.templates-head,
+.reference-data-grid-head,
+.constructor-grid-head {
+  background: #edf4fa;
+  color: #30455e;
+  font-weight: 700;
+}
+
+.result-table td,
+.reference-table-grid span,
+.templates-grid span,
+.reference-data-grid-row span,
+.constructor-grid-editable input {
+  color: #405269;
+}
+
+.postgres-import-modal,
+.visual-editor-modal,
+.onboarding-modal,
+.yaml-help-modal {
+  border: 1px solid rgba(220,229,238,.9);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.postgres-import-modal::backdrop,
+.visual-editor-backdrop,
+.onboarding-backdrop,
+.yaml-help-backdrop {
+  background: rgba(31,46,65,.46);
+  backdrop-filter: blur(2px);
+}
+
+.visual-editor-header,
+.visual-editor-footer,
+.onboarding-modal header,
+.onboarding-modal footer,
+.yaml-help-modal header,
+.yaml-help-modal footer {
+  border-color: #e7edf4;
+}
+
+.language-switcher {
+  border-color: #dce5ee;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.language-switch-button.is-active {
+  background: var(--blue-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
   }
 }
 
