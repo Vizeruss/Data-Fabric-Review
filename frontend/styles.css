@@ -14,6 +14,7 @@
   --surface-subtle: #f7f9fc;
   --shadow-sm: 0 2px 8px rgba(38, 53, 73, .08);
   --shadow-md: 0 12px 32px rgba(38, 53, 73, .14);
+  --font-sans: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 }
 
 * {
@@ -65,7 +66,7 @@ body {
   overflow: hidden;
   background: #fdfdfd;
   color: var(--text);
-  font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -90,7 +91,7 @@ body {
   flex: 0 0 220px;
   background: #075ca9;
   color: #fff;
-  box-shadow: 3px 0 18px rgba(20, 52, 87, .12);
+  box-shadow: 3px 0 16px rgba(20, 52, 87, .10);
 }
 
 .sidebar-menu {
@@ -117,9 +118,14 @@ body {
 }
 
 .sidebar-item-active {
-  border-color: rgba(255,255,255,.18);
+  border-color: rgba(255,255,255,.22);
   background: #0876d9;
-  box-shadow: 0 5px 14px rgba(8, 54, 98, .22);
+  box-shadow: 0 5px 14px rgba(8, 54, 98, .18), inset 3px 0 0 rgba(255,255,255,.72);
+}
+
+.sidebar-item:not(.sidebar-item-active):hover {
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.10);
 }
 
 .sidebar-page {
@@ -231,8 +237,8 @@ body {
   min-width: 0;
   overflow-y: auto;
   background:
-    linear-gradient(rgba(247,249,252,.58), rgba(247,249,252,.58)),
-    url("/generator-background.png") center center / 100% 100% no-repeat;
+    linear-gradient(rgba(248,250,253,.78), rgba(248,250,253,.78)),
+    url("/generator-background.png") center / cover no-repeat;
 }
 
 .app > .sidebar {
@@ -296,10 +302,11 @@ body {
   padding: 24px;
   overflow: auto;
   border: 0;
-  border-radius: 14px;
+  border: 1px solid #dce5ee;
+  border-radius: 12px;
   background: #fff;
   color: #171525;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--shadow-md);
 }
 
 .postgres-import-modal::backdrop {
@@ -392,8 +399,8 @@ body {
   margin: 0;
   padding: 14px 16px;
   resize: vertical;
-  border: 1px solid #9999ae;
-  border-radius: 8px;
+  border: 1px solid #cbd7e5;
+  border-radius: 7px;
   outline: 0;
   background: #f0f0f0;
   color: #303246;
@@ -485,7 +492,10 @@ body {
   text-align: left;
   margin: 0;
   padding: 0 0 40px;
-  background: rgba(255,255,255,.62);
+  background: rgba(255,255,255,.76);
+  border: 1px solid rgba(220,229,238,.78);
+  border-radius: 12px;
+  box-shadow: 0 10px 34px rgba(38,53,73,.07);
 }
 
 .legacy-generator > .constructor-card {
@@ -1420,9 +1430,10 @@ body {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   overflow: hidden;
+  border: 1px solid #dce5ee;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 24px 70px rgba(20, 35, 56, .28);
+  box-shadow: var(--shadow-md);
 }
 
 .visual-editor-header,
@@ -1743,9 +1754,10 @@ body {
   width: min(920px, 96vw);
   max-height: 90vh;
   overflow: hidden;
+  border: 1px solid #dce5ee;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 24px 70px rgba(20, 35, 56, .28);
+  box-shadow: var(--shadow-md);
 }
 
 .onboarding-modal header,
@@ -1908,215 +1920,6 @@ body {
 
   .workspace-utility-actions button {
     flex: 1;
-  }
-}
-
-/* Refined visual system — keeps the existing layout and component structure. */
-.app {
-  background: #f7f9fc;
-}
-
-.sidebar {
-  background: #0b63a3;
-  box-shadow: 3px 0 18px rgba(20, 52, 87, .10);
-}
-
-.sidebar-item {
-  border-radius: 8px;
-  font-size: 14px;
-  letter-spacing: .01em;
-}
-
-.sidebar-item-active {
-  background: #287bc1;
-  border-color: rgba(255,255,255,.14);
-  box-shadow: 0 5px 14px rgba(8, 54, 98, .18);
-}
-
-.main {
-  background:
-    linear-gradient(rgba(248,250,253,.82), rgba(248,250,253,.82)),
-    url("/generator-background.png") center / cover no-repeat;
-}
-
-.generator-workspace {
-  background: rgba(255,255,255,.72);
-  border: 1px solid rgba(220,229,238,.72);
-  border-radius: 12px;
-  box-shadow: 0 10px 34px rgba(38,53,73,.07);
-}
-
-.workspace h1,
-.sidebar-page-heading h1 {
-  letter-spacing: -.02em;
-}
-
-.reference-top,
-.reference-data-grid,
-.reference-constructor,
-.legacy-generator > .constructor-card,
-.generation-rules,
-.yaml-editor-card,
-.dataset-card,
-.constructor-card,
-.sidebar-page-table,
-.templates-card {
-  border-radius: 10px;
-}
-
-.reference-top,
-.reference-data-grid,
-.reference-constructor,
-.generation-rules,
-.templates-card,
-.constructor-layout,
-.dataset-card,
-.sidebar-page-table {
-  border-color: var(--border);
-  box-shadow: var(--shadow-sm);
-}
-
-.workspace-utility-actions button,
-.sidebar-page-heading button,
-.constructor-card-heading button,
-.generation-rules-form button,
-.generation-rule button,
-.onboarding-modal button,
-.yaml-help-modal button,
-.table-page-actions button {
-  border-radius: 7px;
-  box-shadow: none;
-}
-
-.workspace-utility-actions button,
-.sidebar-page-heading button,
-.constructor-card-heading button,
-.generation-rules-form button[type="submit"],
-.onboarding-modal button.primary,
-.yaml-help-modal footer button {
-  border-color: var(--blue-500);
-  background: var(--blue-500);
-  color: #fff;
-}
-
-.workspace-utility-actions button:hover,
-.sidebar-page-heading button:hover,
-.constructor-card-heading button:hover,
-.generation-rules-form button[type="submit"]:hover,
-.onboarding-modal button.primary:hover,
-.yaml-help-modal footer button:hover {
-  background: var(--blue-600);
-  border-color: var(--blue-600);
-}
-
-.prompt-input,
-.yaml-editor,
-.postgres-result-input,
-.visual-editor-table-name input,
-.visual-editor-field input,
-.visual-editor-field select,
-.generation-rules-form input,
-.generation-rules-form select {
-  border-color: #cbd8e5;
-  border-radius: 7px;
-  background: #fff;
-  box-shadow: inset 0 1px 2px rgba(38,53,73,.03);
-}
-
-.prompt-input:hover,
-.yaml-editor:hover,
-.postgres-result-input:hover,
-.visual-editor-table-name input:hover,
-.visual-editor-field input:hover,
-.visual-editor-field select:hover,
-.generation-rules-form input:hover,
-.generation-rules-form select:hover {
-  border-color: #aebfd1;
-}
-
-.reference-data-grid-row,
-.templates-row,
-.constructor-grid-editable,
-.visual-editor-field,
-.generation-rule {
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.reference-data-grid-row:hover,
-.templates-row:hover,
-.constructor-grid-editable:hover,
-.visual-editor-field:hover,
-.generation-rule:hover {
-  background: #f3f8fd;
-}
-
-.result-table tbody tr:hover,
-.reference-table-grid:not(.reference-table-head):hover,
-.templates-row:hover,
-.reference-data-grid-row:hover {
-  background: #eef6fc;
-}
-
-.result-table th,
-.reference-table-head,
-.templates-head,
-.reference-data-grid-head,
-.constructor-grid-head {
-  background: #edf4fa;
-  color: #30455e;
-  font-weight: 700;
-}
-
-.result-table td,
-.reference-table-grid span,
-.templates-grid span,
-.reference-data-grid-row span,
-.constructor-grid-editable input {
-  color: #405269;
-}
-
-.postgres-import-modal,
-.visual-editor-modal,
-.onboarding-modal,
-.yaml-help-modal {
-  border: 1px solid rgba(220,229,238,.9);
-  border-radius: 12px;
-  box-shadow: var(--shadow-md);
-}
-
-.postgres-import-modal::backdrop,
-.visual-editor-backdrop,
-.onboarding-backdrop,
-.yaml-help-backdrop {
-  background: rgba(31,46,65,.46);
-  backdrop-filter: blur(2px);
-}
-
-.visual-editor-header,
-.visual-editor-footer,
-.onboarding-modal header,
-.onboarding-modal footer,
-.yaml-help-modal header,
-.yaml-help-modal footer {
-  border-color: #e7edf4;
-}
-
-.language-switcher {
-  border-color: #dce5ee;
-  border-radius: 8px;
-  box-shadow: var(--shadow-sm);
-}
-
-.language-switch-button.is-active {
-  background: var(--blue-500);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
   }
 }
 
@@ -2609,8 +2412,9 @@ body {
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
-  border: 1px solid #e8e8e8;
-  border-radius: 9px;
+  border: 1px solid #dde6ef;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
 }
 
 .result-table-wrap:focus-visible {
@@ -2633,14 +2437,23 @@ body {
   height: 42px;
   overflow: hidden;
   padding: 0 11px;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid #e5ebf2;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .result-table th {
-  color: #171717;
+  background: #edf4fa;
+  color: #30455e;
   font-weight: 700;
+}
+
+.result-table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.result-table tbody tr:hover {
+  background: #eef6fc;
 }
 
 .result-table tr:last-child td {
@@ -2891,7 +2704,7 @@ body {
   overflow-y: auto;
   background: #f7faff;
   color: #17243d;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-sans);
 }
 
 #root {
@@ -2957,8 +2770,8 @@ body {
 
 .landing-login:hover,
 .landing-login:focus-visible {
-  background-color: #17243d;
-  color: #fff;
+  background-color: #edf5fc;
+  color: #0876d9;
 }
 
 .landing-header-actions {
@@ -2999,7 +2812,7 @@ body {
 .landing-register:hover,
 .hero-primary:hover,
 .auth-submit:hover {
-  background: #17243d;
+  background: #176baa;
   color: #fff;
 }
 
@@ -3199,7 +3012,7 @@ body {
   padding: 0 17px;
   border-bottom: 1px solid #edf1f7;
   color: #8290a4;
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
 }
 
@@ -3258,7 +3071,7 @@ body {
   border: 1px solid #e3ebf5;
   border-radius: 10px;
   background: #fbfdff;
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .table-icon {
@@ -3313,7 +3126,7 @@ body {
   gap: 7px;
   margin-top: 21px;
   color: #8797aa;
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
 }
 
@@ -3931,16 +3744,16 @@ body {
 .editor-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px;
+  gap: 8px;
+  padding: 8px;
   height: auto;
   background: #edf4fb;
 }
 .editor-actions button, .editor-actions select, .postgres-import-modal select {
-  border: 1px solid #bcd9f5;
-  border-radius: 6px;
+  border: 1px solid #cbd8e5;
+  border-radius: 7px;
   background: white;
-  padding: 5px;
+  padding: 7px 9px;
   color: #17365f;
   font-size: 13px;
   cursor: pointer;
