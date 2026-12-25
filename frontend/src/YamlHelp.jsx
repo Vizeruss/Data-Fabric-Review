@@ -30,6 +30,17 @@ export default function YamlHelp({ language, onClose }) {
       ["Generation rules", "The backend format for custom constraints is undetermined. The UI keeps drafts locally and does not send them."],
       ["Generation and result", "Start the existing job and follow the queue; then inspect tables and download CSV, JSON, or SQL."],
     ];
+  const examples = ru
+    ? [
+      ["Неверный отступ", "Сохраняйте одинаковые отступы для элементов одного уровня; tabs лучше заменить пробелами."],
+      ["tables не объект", "tables должен содержать именованные таблицы, а не список без имён."],
+      ["Неизвестный тип", "Проверьте написание type и используйте тип из доступного списка редактора."],
+    ]
+    : [
+      ["Invalid indentation", "Use consistent indentation for items at the same level; replace tabs with spaces."],
+      ["tables is not an object", "tables must contain named tables, not an unnamed list."],
+      ["Unknown type", "Check the type spelling and use a type from the editor list."],
+    ];
   return (
     <div className="yaml-help-backdrop" role="presentation">
       <section className="yaml-help-modal" role="dialog" aria-modal="true" aria-labelledby="yaml-help-title">
@@ -38,6 +49,10 @@ export default function YamlHelp({ language, onClose }) {
           {items.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
           <h3>{ru ? "Пример" : "Example"}</h3>
           <pre>{example}</pre>
+          <details>
+            <summary>{ru ? "Распространённые ошибки" : "Common errors"}</summary>
+            {examples.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
+          </details>
         </div>
         <footer><button type="button" onClick={onClose}>{ru ? "Закрыть" : "Close"}</button></footer>
       </section>

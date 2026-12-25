@@ -1952,6 +1952,35 @@ h2 {
   cursor: pointer;
 }
 
+.sidebar-page-search {
+  display: grid;
+  max-width: 360px;
+  gap: 5px;
+  margin: 0 0 14px;
+  color: #52657d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sidebar-page-search input {
+  height: 38px;
+  border: 1px solid #cbd8e5;
+  border-radius: 7px;
+  background: #fff;
+  padding: 0 10px;
+  font: inherit;
+}
+
+.sidebar-page-record[data-favorite="true"],
+.sidebar-page-record.is-favorite {
+  box-shadow: inset 3px 0 0 #0876d9;
+}
+
+.sidebar-page-record.is-archived {
+  background: #f4f6f8;
+  opacity: .82;
+}
+
 .sidebar-page-empty {
   padding: 18px;
 }

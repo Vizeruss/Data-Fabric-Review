@@ -255,6 +255,7 @@ function SidebarPage({ section, language, onOpenWorkspace, onOpenRecord }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [query, setQuery] = useState("");
   const titles = {
     overview: ru ? "Все записи" : "All entries",
     history: ru ? "Недавние" : "Recent",
@@ -277,9 +278,13 @@ function SidebarPage({ section, language, onOpenWorkspace, onOpenRecord }) {
   useEffect(() => { refresh(); }, [section]);
 
   async function toggle(item, key) {
+    if (key === "archived" && !item.archived && !window.confirm(ru ? "Переместить запись в архив?" : "Move this record to archive?")) return;
     await api("jobs/" + item.id + "/", {[key]: !item[key]}, "PATCH");
     await refresh();
   }
+  const visibleItems = items.filter(item =>
+    (item.title || item.id || "").toLowerCase().includes(query.toLowerCase())
+  );
   return (
     <main className="sidebar-page">
       <div className="sidebar-page-heading">
@@ -288,11 +293,15 @@ function SidebarPage({ section, language, onOpenWorkspace, onOpenRecord }) {
       </div>
       {error && <div role="alert" className="sidebar-page-error">{error}</div>}
       {loading && <p role="status">{ru ? "Загрузка…" : "Loading…"}</p>}
+      <label className="sidebar-page-search">
+        <span>{ru ? "Поиск" : "Search"}</span>
+        <input value={query} onChange={event => setQuery(event.target.value)} placeholder={ru ? "Название записи…" : "Record name…"} />
+      </label>
       <div className="sidebar-page-table">
         <div className="sidebar-page-row sidebar-page-row-head"><span>{ru ? "Название" : "Name"}</span><span>{ru ? "Статус" : "Status"}</span><span>{ru ? "Изменено" : "Updated"}</span></div>
-        {!loading && !items.length && <div className="sidebar-page-empty">{ru ? "Записей нет" : "No entries"}</div>}
-        {items.map(item => (
-          <div className="sidebar-page-record" key={item.id}>
+        {!loading && !visibleItems.length && <div className="sidebar-page-empty">{query ? (ru ? "Ничего не найдено" : "No matches") : (ru ? "Записей нет" : "No entries")}</div>}
+        {visibleItems.map(item => (
+          <div className={`sidebar-page-record ${item.bookmarked ? "is-favorite" : ""} ${item.archived ? "is-archived" : ""}`} key={item.id}>
             <button type="button" className="sidebar-page-row" onClick={() => onOpenRecord(item)}>
               <span>{item.title || item.id}</span><span>{stateLabel(item, ru)}</span><span>{new Date(item.created).toLocaleString(language)}</span>
             </button>
