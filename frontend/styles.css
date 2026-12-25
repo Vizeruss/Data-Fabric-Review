@@ -25,14 +25,6 @@ button {
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-body button:not(:disabled):hover {
-  transition-duration: 160ms;
-}
-
-body button:not(:disabled):active {
-  transform: translateY(1px);
-}
-
 body button:disabled {
   cursor: not-allowed;
   opacity: .58;
@@ -67,8 +59,23 @@ body {
   background: #fdfdfd;
   color: var(--text);
   font-family: var(--font-sans);
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1 {
+  letter-spacing: -.035em;
+}
+
+h2 {
+  letter-spacing: -.018em;
 }
 
 #root,
@@ -111,8 +118,9 @@ body {
   color: #fff;
   padding: 0 14px;
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: .005em;
   cursor: pointer;
   text-align: left;
 }
@@ -120,7 +128,7 @@ body {
 .sidebar-item-active {
   border-color: rgba(255,255,255,.22);
   background: #0876d9;
-  box-shadow: 0 5px 14px rgba(8, 54, 98, .18), inset 3px 0 0 rgba(255,255,255,.72);
+  box-shadow: 0 5px 14px rgba(8,54,98,.16), inset 3px 0 0 rgba(255,255,255,.76);
 }
 
 .sidebar-item:not(.sidebar-item-active):hover {
@@ -206,9 +214,9 @@ body {
 }
 
 .sidebar-item svg {
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -237,7 +245,7 @@ body {
   min-width: 0;
   overflow-y: auto;
   background:
-    linear-gradient(rgba(248,250,253,.78), rgba(248,250,253,.78)),
+    linear-gradient(rgba(248,250,253,.84), rgba(248,250,253,.84)),
     url("/generator-background.png") center / cover no-repeat;
 }
 
@@ -492,8 +500,8 @@ body {
   text-align: left;
   margin: 0;
   padding: 0 0 40px;
-  background: rgba(255,255,255,.76);
-  border: 1px solid rgba(220,229,238,.78);
+  background: rgba(255,255,255,.84);
+  border: 1px solid rgba(220,229,238,.82);
   border-radius: 12px;
   box-shadow: 0 10px 34px rgba(38,53,73,.07);
 }
@@ -903,6 +911,11 @@ body {
   min-height: 38px;
   font-family: Consolas, "Courier New", monospace;
   font-size: 12px;
+  transition: background-color 150ms ease;
+}
+
+.reference-table-grid:not(.reference-table-head):hover {
+  background: #eef6fc;
 }
 
 .reference-table-grid span {
@@ -1284,7 +1297,8 @@ body {
 .templates-card {
   height: 232px;
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
 }
 
 .templates-grid {
@@ -1297,6 +1311,14 @@ body {
   padding: 0 12px;
   font-size: 11px;
   color: #687386;
+}
+
+.templates-row {
+  transition: background-color 150ms ease;
+}
+
+.templates-row:hover {
+  background: #eef6fc;
 }
 
 .templates-head {
@@ -1348,21 +1370,31 @@ body {
 .export-button {
   height: 34px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 7px;
   background: #bfe0ff;
   color: #2f4f72;
   font-weight: 700;
   cursor: pointer;
 }
 
+.export-button:hover,
+.dataset-buttons button:hover {
+  background: #d6eaff;
+  color: #17365f;
+}
+
 .yaml-input {
   height: 228px;
   overflow: auto;
   border: 1px solid #dbe5ef;
-  border-radius: 5px;
+  border-radius: 8px;
   background: #fff;
-  box-shadow: 0 2px 5px rgba(35, 57, 84, .16);
-  padding: 10px;
+  box-shadow: var(--shadow-sm);
+  padding: 12px 14px;
+  color: #263449;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 .yaml-editor-footer {
@@ -1401,7 +1433,7 @@ body {
 .dataset-buttons button {
   height: 34px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 7px;
   background: #bfe0ff;
   color: #2f4f72;
   cursor: pointer;
@@ -1947,8 +1979,9 @@ body {
   margin-top: 12px;
   overflow: hidden;
   border: 1px solid #dbe5ef;
+  border-radius: 8px;
   background: #fff;
-  box-shadow: 0 2px 5px rgba(35, 57, 84, .16);
+  box-shadow: var(--shadow-sm);
 }
 
 .generator-constructor .constructor-layout {
@@ -2234,6 +2267,17 @@ body {
   color: #fff;
   font-size: 12px;
   font-weight: 700;
+}
+
+.send-button:hover {
+  background: var(--purple-dark);
+  box-shadow: 0 5px 12px rgba(23,107,170,.18);
+}
+
+.import-button:hover,
+.attach-button:hover {
+  background: #cfe3f8;
+  color: #17365f;
 }
 
 .results-screen {
