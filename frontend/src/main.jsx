@@ -7,6 +7,7 @@ import sqliteMetadataSql from "./sqlite.sql?raw";
 import GenerationRules from "./GenerationRules";
 import OnboardingWizard from "./OnboardingWizard";
 import YamlHelp from "./YamlHelp";
+import SchemaConstructor from "./SchemaConstructor";
 
 const CHAT_ENABLED = true;
 
@@ -1236,124 +1237,7 @@ function App() {
   const [treeTab, setTreeTab] = useState("Items");
   const [selectedTable, setSelectedTable] = useState("employees");
   const [tablePanel, setTablePanel] = useState("columns");
-  const [constructorTable, setConstructorTable] = useState("employees");
-  const [constructorSearch, setConstructorSearch] = useState("");
-  const [constructorSchemas, setConstructorSchemas] = useState({
-    employees: [
-      ["employees", "emp_no", "emp_no", "int", "", "employee identifier"],
-      ["", "", "first_name", "varchar(14)", "", "first name"],
-      ["", "", "last_name", "varchar(16)", "", "last name"],
-      ["", "", "gender", "enum", "", "gender"],
-    ],
-    departments: [
-      ["departments", "department_id", "department_id", "int", "", "department identifier"],
-      ["", "", "name", "varchar(80)", "", "department name"],
-    ],
-    customers: [
-      ["customers", "customer_id", "customer_id", "int", "", "customer identifier"],
-      ["", "", "email", "varchar(255)", "", "customer email"],
-      ["", "", "name", "varchar(120)", "", "customer name"],
-    ],
-  });
   const t = translations[language];
-  const activeConstructorRows = constructorSchemas[constructorTable];
-
-  function constructorSchemasToYaml(schemas) {
-    const current = workspaceYaml.trim() ? yaml.load(workspaceYaml) : {};
-    const document = current && typeof current === "object" && !Array.isArray(current) ? structuredClone(current) : {};
-    document.tables = Object.fromEntries(Object.entries(schemas).map(([tableName, rows]) => {
-      const existingTable = document.tables?.[tableName] || {};
-      const columns = {};
-      rows.forEach(row => {
-        const name = row[2] || row[1];
-        if (!name) return;
-        const config = {type: row[3] || "string"};
-        if (row[1] && row[1] === name) config.primary_key = true;
-        if (row[5]) config.description = row[5];
-        columns[name] = config;
-      });
-      return [tableName, {...existingTable, columns}];
-    }));
-    return yaml.dump(document, {lineWidth: -1, noRefs: true});
-  }
-
-  function syncConstructorSchemas(nextSchemas) {
-    setConstructorSchemas(nextSchemas);
-    try {
-      const nextYaml = constructorSchemasToYaml(nextSchemas);
-      setWorkspaceYaml(nextYaml);
-      if (promptRef.current) promptRef.current.innerText = nextYaml;
-    } catch (error) {
-      window.alert(error.message);
-    }
-  }
-
-  useEffect(() => {
-    if (!workspaceYaml.trim()) return;
-    try {
-      const parsed = yaml.load(workspaceYaml);
-      if (!parsed?.tables || typeof parsed.tables !== "object" || Array.isArray(parsed.tables)) return;
-      const nextSchemas = Object.fromEntries(Object.entries(parsed.tables).map(([tableName, table]) => {
-        if (!table?.columns || typeof table.columns !== "object" || Array.isArray(table.columns)) return [tableName, [[tableName, "", "id", "integer", "", ""]]];
-        return [tableName, Object.entries(table.columns).map(([columnName, column], index) => {
-          const config = column && typeof column === "object" && !Array.isArray(column) ? column : {type: String(column || "string")};
-          return [index === 0 ? tableName : "", config.primary_key ? columnName : "", columnName, config.type || "string", "", config.description || ""];
-        })];
-      }));
-      setConstructorSchemas(nextSchemas);
-      if (!Object.prototype.hasOwnProperty.call(nextSchemas, constructorTable)) setConstructorTable(Object.keys(nextSchemas)[0] || "");
-    } catch {}
-  }, [workspaceYaml]);
-
-  function updateConstructorCell(rowIndex, cellIndex, value) {
-    syncConstructorSchemas({
-      ...constructorSchemas,
-      [constructorTable]: constructorSchemas[constructorTable].map((row, index) =>
-        index === rowIndex ? row.map((cell, columnIndex) => columnIndex === cellIndex ? value : cell) : row
-      ),
-    });
-  }
-
-  function addConstructorColumn() {
-    syncConstructorSchemas({
-      ...constructorSchemas,
-      [constructorTable]: [...constructorSchemas[constructorTable], ["", "", "new_column", "string", "", ""]],
-    });
-  }
-
-  function addConstructorTable() {
-    const baseName = "table_" + (Object.keys(constructorSchemas).length + 1);
-    syncConstructorSchemas({
-      ...constructorSchemas,
-      [baseName]: [[baseName, "id", "id", "integer", "", ""]],
-    });
-    setConstructorTable(baseName);
-  }
-
-  function renameConstructorTable() {
-    const name = window.prompt(language === "ru" ? "Новое имя таблицы" : "New table name", constructorTable);
-    const nextName = name?.trim();
-    if (!nextName || nextName === constructorTable || Object.prototype.hasOwnProperty.call(constructorSchemas, nextName)) return;
-    syncConstructorSchemas(Object.fromEntries(Object.entries(constructorSchemas).map(([key, rows]) => [
-      key === constructorTable ? nextName : key,
-      rows.map((row, index) => index === 0 ? [nextName, ...row.slice(1)] : row),
-    ])));
-    setConstructorTable(nextName);
-  }
-
-  function deleteConstructorTable() {
-    if (!window.confirm(language === "ru" ? `Удалить таблицу ${constructorTable}?` : `Delete table ${constructorTable}?`)) return;
-    const nextSchemas = Object.fromEntries(Object.entries(constructorSchemas).filter(([name]) => name !== constructorTable));
-    syncConstructorSchemas(nextSchemas);
-    setConstructorTable(Object.keys(nextSchemas)[0] || "");
-  }
-
-  function deleteConstructorColumn(rowIndex) {
-    syncConstructorSchemas({
-      ...constructorSchemas,
-      [constructorTable]: constructorSchemas[constructorTable].filter((_, index) => index !== rowIndex),
-    });
-  }
 
   function downloadDataset(format) {
     const contents = format === "csv"
@@ -1729,57 +1613,13 @@ function App() {
             onRulesChange={setGenerationRules}
           />
 
-          <div className="constructor-card">
+          <div className="constructor-card constructor-card-launch">
             <div className="constructor-card-heading">
-              <h2>{language === "ru" ? "YAML-конструктор" : "YAML constructor"}</h2>
-              <button type="button" onClick={() => {
-                const text = promptRef.current?.innerText || workspaceYaml;
-                setWorkspaceYaml(text);
-                setShowVisualEditor(true);
-              }}>{language === "ru" ? "Открыть редактор" : "Open editor"}</button>
-            </div>
-            <div className="constructor-layout">
-              <aside className="constructor-tree">
-                <div className="constructor-tools">⌾ &nbsp; ▤ &nbsp; ▦</div>
-                <input
-                  aria-label="Search"
-                  placeholder={language === "ru" ? "Поиск..." : "Search..."}
-                  value={constructorSearch}
-                  onChange={e => setConstructorSearch(e.target.value)}
-                />
-                <div className="tree-section">▾ Functions</div>
-                <div className="tree-section">▾ Tables
-                  {Object.keys(constructorSchemas).filter(table => table.includes(constructorSearch.toLowerCase())).map(table => (
-                    <button type="button" className={constructorTable === table ? "active" : ""} onClick={() => setConstructorTable(table)} key={table}>
-                      ▤ {table}
-                    </button>
-                  ))}
-                  <button type="button" onClick={addConstructorTable}>＋ {language === "ru" ? "Новая таблица" : "New table"}</button>
-                  {constructorTable && (
-                    <div className="constructor-table-actions">
-                      <button type="button" onClick={renameConstructorTable}>{language === "ru" ? "Переименовать" : "Rename"}</button>
-                      <button type="button" className="danger" onClick={deleteConstructorTable}>{language === "ru" ? "Удалить" : "Delete"}</button>
-                    </div>
-                  )}
-                </div>
-              </aside>
-              <div className="constructor-table-wrap">
-                <div className="constructor-grid constructor-grid-head"><span>Name</span><span>Primary</span><span>Column name</span><span>Data type</span><span>Triggers</span><span>Definition</span><span></span></div>
-                {activeConstructorRows.map((row, index) => (
-                  <div className="constructor-grid constructor-grid-editable" key={index}>
-                    {row.map((cell, cellIndex) => (
-                      <input
-                        value={cell}
-                        aria-label={`Column field ${cellIndex + 1}`}
-                        onChange={e => updateConstructorCell(index, cellIndex, e.target.value)}
-                        key={cellIndex}
-                      />
-                    ))}
-                    {index > 0 && <button type="button" onClick={() => deleteConstructorColumn(index)} aria-label="Delete column">×</button>}
-                  </div>
-                ))}
-                <button type="button" className="constructor-add-column" onClick={addConstructorColumn}>＋ {language === "ru" ? "Добавить колонку" : "Add column"}</button>
+              <div>
+                <h2>{language === "ru" ? "YAML-конструктор" : "YAML constructor"}</h2>
+                <p>{language === "ru" ? "Визуальное рабочее пространство схемы" : "Visual schema workspace"}</p>
               </div>
+              <button type="button" onClick={() => setShowVisualEditor(true)}>{language === "ru" ? "Открыть конструктор" : "Open constructor"}</button>
             </div>
           </div>
           </div>
@@ -1793,7 +1633,7 @@ function App() {
           />
         )}
         {showVisualEditor && (
-          <VisualYamlEditorModal
+          <SchemaConstructor
             text={workspaceYaml || promptRef.current?.innerText || ""}
             language={language}
             onCancel={() => setShowVisualEditor(false)}
